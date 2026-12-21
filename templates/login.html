@@ -19,17 +19,17 @@
 
 <div class="login-box">
 
-    <h1>Войти</h1>
+<form method="post">
+    <label for="login">Почта или никнейм</label>
+    <input id="login" name="login" type="text" class="form-control" required>
 
-    <label>Логин</label>
-    <input type="text" class="form-control">
+    <label for="password">Пароль</label>
+    <input id="password" name="password" type="password" class="form-control" required>
 
-    <label>Пароль</label>
-    <input type="password" class="form-control">
-
-    <button class="btn btn-primary mt-3">
+    <button type="submit" class="btn btn-primary mt-3">
         Войти
     </button>
+</form>
 
 </div>
 

@@ -1,81 +1,83 @@
-/* ШАПКА */
 .profile-header {
-    position: relative;
-    width: 90%;
-    max-width: 1400px;
-    height: 500px;
-    margin: 0 auto;
-    background-color: #a8c8f0;
-    padding: 15px 30px;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    width: min(1120px, calc(100% - 32px));
+    min-height: 88px;
+    margin: 20px auto 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background-color: #ffffff;
+    border: 1px solid #e3e9f2;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(35, 54, 80, 0.06);
 }
 
-/* ЛОГОТИП */
+.header-logo,
+.header-title,
+.header-nav,
+.header-auth {
+    position: static;
+    transform: none;
+}
+
 .header-logo {
-    position: absolute;
-    left: 200px;
-    top: 110px;
+    display: flex;
+    align-items: center;
 }
 
 .header_img {
-    width: 400px;
-    height: 400px;
+    width: 52px;
+    height: 52px;
     object-fit: contain;
 }
 
-/* НАЗВАНИЕ ПРИЛОЖЕНИЯ */
 .header-title {
-    position: absolute;
-    left: 80px;
-    top: 50px;
-    color: #333333;
-    font-size: 50px;
-    font-weight: 600;
+    color: #263d63;
+    font-size: 22px;
 }
 
-/* НАВИГАЦИЯ ПО ЦЕНТРУ */
 .header-nav {
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
-    gap: 35px;
+    align-items: center;
+    gap: 22px;
 }
 
 .header-nav a {
-    color: black;
+    color: #4a5870;
+    font-size: 15px;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 500;
-    transition: color 0.2s ease;
 }
 
 .header-nav a:hover {
-    color: #666666;
+    color: #526fe5;
 }
 
-/* КНОПКИ СПРАВА СВЕРХУ */
 .header-auth {
-    position: absolute;
-    top: 15px;
-    right: 30px;
     display: flex;
+    align-items: center;
     gap: 8px;
 }
 
 .header-auth .btn {
     white-space: nowrap;
-    background-color: #ff8c00;
-    border-color: #ff8c00;
-    color: white;
-    transition: all 0.2s ease;
+    border-radius: 9px;
 }
 
-.header-auth a:hover {
-    background-color: #e67e00;
-    border-color: #e67e00;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+@media (max-width: 700px) {
+    .profile-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header-nav,
+    .header-auth {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .header-title {
+        font-size: 19px;
+    }
 }

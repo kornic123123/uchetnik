@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/error.css') }}">
+    <title>Error404</title>
+</head>
+
+<body>
+    <h1>Страница не найдена</h1>
+    <h3>Страница не найдена, можете перейти на <a href="{{ url_for('index') }}">Главную</a> страницу</h3>
+</body>
+
+</html>
