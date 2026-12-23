@@ -112,8 +112,29 @@ def register():
         password = request.form.get("password", "")
         password_repeat = request.form.get("password_repeat", "")
 
-        if not email or not nickname or not password:
+
+        if not email or not nickname or not password or not password_repeat:
             flash("Заполни все поля.")
+            return render_template("register.html")
+        
+        if len(password) < 8:
+            flash("Пароль должен содержать минимум 8 символов", "error")
+            return render_template("register.html")
+
+        elif not any(char.isupper() for char in password):
+            flash("Добавьте заглавную букву", "error")
+            return render_template("register.html")
+
+        elif not any(char.islower() for char in password):
+            flash("Добавьте строчную букву", "error")
+            return render_template("register.html")
+
+        elif not any(char.isdigit() for char in password):
+            flash("Добавьте цифру", "error")
+            return render_template("register.html")
+        
+        elif not any(char in "!@#$%^&*?" for char in password):
+            flash("Добавьте специальный символ", "error")
             return render_template("register.html")
 
         if password != password_repeat:
@@ -138,7 +159,7 @@ def register():
         finally:
             connection.close()
 
-        flash("Регистрация прошла успешно. Теперь войди.")
+        flash("Регистрация прошла успешно. Теперь войди.", 'success')
         return redirect(url_for("login"))
 
     return render_template("register.html")
@@ -153,6 +174,10 @@ def register():
 
 @app.route("/task")
 def task():
+    if 'user_id' not in session:
+        flash('Зарегестрируйтесь, прежде чем посмотреть текущие задания.', 'error')
+        return render_template("register.html")
+    
     return render_template("card.html")
 
 

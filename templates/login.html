@@ -18,6 +18,9 @@
 <body>
 
 <div class="login-box">
+    {% for cat, msg in get_flashed_messages(True) %}
+        <div class='flash {{ cat }}'>{{ msg }}</div>
+    {% endfor %}
 
 <form method="post">
     <label for="login">Почта или никнейм</label>
