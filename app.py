@@ -46,7 +46,7 @@ init_db()
 @app.route('/index')
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html', user=session.get("user_id"))
 
 
 
@@ -81,7 +81,7 @@ def login():
         session["user_id"] = user["id"]
         session["nickname"] = user["nickname"]
 
-        return redirect(url_for("account"))
+        return redirect(url_for("index"))
 
     return render_template("login.html")
 
@@ -97,7 +97,7 @@ def account():
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    return f"Привет, {session['nickname']}!"
+    return render_template('index.html', user=session.get("user_id"))
 
 
 
@@ -177,8 +177,8 @@ def task():
     if 'user_id' not in session:
         flash('Зарегестрируйтесь, прежде чем посмотреть текущие задания.', 'error')
         return render_template("register.html")
-    
-    return render_template("card.html")
+    else:
+        return render_template("card.html")
 
 
 

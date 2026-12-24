@@ -84,3 +84,10 @@
         font-size: 19px;
     }
 }
+
+.profil {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
