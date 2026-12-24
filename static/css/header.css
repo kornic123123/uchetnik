@@ -12,13 +12,14 @@
     border: 1px solid #e3e9f2;
     border-radius: 16px;
     box-shadow: 0 6px 20px rgba(35, 54, 80, 0.06);
+    width: 100%;
 }
 
 .header-logo,
 .header-title,
 .header-nav,
 .header-auth {
-    position: static;
+    position: relative;
     transform: none;
 }
 
@@ -36,12 +37,14 @@
 .header-title {
     color: #263d63;
     font-size: 22px;
+    left: -440px;
 }
 
 .header-nav {
     display: flex;
     align-items: center;
     gap: 22px;
+    left: -850px;
 }
 
 .header-nav a {
