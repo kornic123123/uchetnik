@@ -44,8 +44,9 @@
     </nav>
     <div class="header-auth">
         {% if user %}
-                <img src="{{ url_for('static', filename='img/Profile.png') }}"
-              width="40" height="40" class='profil'>
+            <a href="{{ url_for('account') }}">
+                <img src="{{ url_for('static', filename='img/Profile.png') }}" width="40" height="40" class='profil'>
+            </a>
         {% else %}
             <a href="{{ url_for('login') }}" class="btn btn-primary">Войти</a>
             <a href="{{ url_for('register') }}" class="btn btn-white">Зарегистрироваться</a>
